@@ -55,9 +55,9 @@ const projectTypeMeta = {
 
 const featuredFocusPoints = {
   "sulit-o-budol": [
-    "206k+ PH spots",
+    "MapLibre & Nav",
     "Rust Axum API",
-    "Barkada Swipe",
+    "Barkada Plans",
     "Owner Studio",
   ],
   "crewza": [
@@ -711,7 +711,8 @@ function FeaturedProjectCard({
                         <a
                           href={featuredProject.playStoreUrl}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
+                          title={`Download ${featuredProject.title} on Google Play`}
                           className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--button-subtle-bg)] text-[var(--button-subtle-text)] shadow-[inset_0_1px_0_var(--project-panel-inset)] transition-colors hover:bg-[var(--theme-toggle-hover-bg)]"
                           aria-label={`${featuredProject.title} on Google Play`}
                         >
@@ -724,7 +725,8 @@ function FeaturedProjectCard({
                         <a
                           href={featuredProject.externalUrl}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
+                          title={`Visit ${featuredProject.title} website`}
                           className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--button-subtle-bg)] text-[var(--button-subtle-text)] shadow-[inset_0_1px_0_var(--project-panel-inset)] transition-colors hover:bg-[var(--theme-toggle-hover-bg)]"
                           aria-label={`Open ${featuredProject.title} website`}
                         >

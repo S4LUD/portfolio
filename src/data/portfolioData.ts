@@ -35,20 +35,20 @@ export const projects = [
     featured: true,
     type: 'Mobile',
     types: ['Mobile', 'Backend'],
-    engagement: 'Production',
+    engagement: 'Personal · Production',
     title: 'Sulit o Budol',
     sidePanel: 'snapshot',
-    snapshotCaption: '7 screens across map, verdicts & studio',
+    snapshotCaption: 'Feature banner & 6 app screens',
     snapshotDescription:
-      'Nationwide PH map, weekend food crawls, 3-tap verdicts, Barkada Swipe, built-in turn-by-turn navigation, and Owner Studio.',
+      'Discover food spots & hangouts nationwide, check 3-tap Sulit/Budol verdicts, plan Barkada trips with GC voting, navigate turn-by-turn, and manage stores in Owner Studio.',
     summary:
-      'A production Philippine discovery app for honest food, cafe, resort, and hangout verdicts, pairing an Expo React Native mobile client with a self-hosted 100% Rust (Axum) backend covering 206,000+ spots nationwide.',
+      'A live Google Play Philippine discovery app for finding where to eat and checking honest Sulit, Sakto, and Budol verdicts across food spots, cafes, resorts, and hangouts, pairing an Expo React Native client with a self-hosted 100% Rust (Axum) backend.',
     challenge:
-      'Diners across the Philippines needed an independent map free from paid hype, combining fast nationwide spot search, on-site verified verdicts, live group voting, and real-time business updates on lean self-hosted infrastructure.',
+      'Diners and travelers across the Philippines needed one fast, independent app to find places to eat and verify viral spots free from paid hype, combining nationwide map search, TikTok/FB/IG/YouTube link checking, group voting, and live business updates on lean self-hosted infrastructure.',
     solution:
-      'Built an Expo React Native app with MapLibre Native clustering, 3-tap verdicts, WebSocket-synced Barkada Swipe rooms, built-in turn-by-turn navigation, and Owner Studio, backed by a Rust Axum + SQLite API with an in-memory spatial index, RevenueCat subscriptions, and Cloudflare Tunnel delivery.',
+      'Built an Expo React Native app with MapLibre Native clustering, a dedicated full-screen search and viral link checker, 3-tap verdicts with camera/gallery photos, Barkada Budget Plans with zero-install GC voting and WebSocket Swipe rooms, live Lakad Convoy tracking, Car/Moto/Bike/Walk turn-by-turn navigation, Scout XP rewards (free 1-Day Foodie+ passes), and verified Owner Studio with direct diner chat, backed by a Rust Axum + SQLite FTS5 API with an in-memory spatial index, RevenueCat subscriptions (7-day free trial), and Cloudflare Tunnel delivery.',
     outcome:
-      'Released to production with 206,000+ indexed spots across Luzon, Visayas, and Mindanao, live verified owner wait-time pings, server-rendered shareable verdict cards, and low-latency nationwide exploration.',
+      'Live in production on Google Play (Android) and sulitobudol.cloud across Luzon, Visayas, and Mindanao, featuring an Owner Trust Firewall that keeps community scores 100% independent, real-time owner wait pings, server-rendered shareable verdict and poll cards, and low-latency nationwide exploration.',
     snapshotImages: [
       sulitBanner,
       sulitDiscover,
@@ -68,6 +68,7 @@ export const projects = [
       'SQLite',
       'WebSockets',
       'RevenueCat',
+      'Cloudflare',
       'TypeScript',
     ],
     githubUrl: undefined,
