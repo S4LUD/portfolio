@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { Cable, Globe, Smartphone, Server, Palette } from 'lucide-react'
+import { Cable, Globe, Smartphone, Server } from 'lucide-react'
 import { contentWidthClass } from '../../ui/shared/uiClasses'
 import { useInView } from '../../../hooks/useInView'
 
@@ -9,28 +9,36 @@ const skillCategories = [
     icon: Smartphone,
     items: ['React Native', 'Expo', 'Expo Router', 'Native APIs'],
     level: 0.92,
-    color: '#86b9ff',
+    accentVar: 'var(--cat-mobile)',
+    softVar: 'var(--cat-mobile-soft)',
+    borderVar: 'var(--cat-mobile-border)',
   },
   {
     label: 'Web',
     icon: Globe,
     items: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Prisma'],
     level: 0.88,
-    color: '#9fb4ff',
+    accentVar: 'var(--cat-web)',
+    softVar: 'var(--cat-web-soft)',
+    borderVar: 'var(--cat-web-border)',
   },
   {
     label: 'Automation',
     icon: Cable,
     items: ['Zapier', 'Webhooks', 'API Integration', 'JavaScript'],
     level: 0.9,
-    color: '#8fd9bb',
+    accentVar: 'var(--cat-automation)',
+    softVar: 'var(--cat-automation-soft)',
+    borderVar: 'var(--cat-automation-border)',
   },
   {
     label: 'Backend',
     icon: Server,
     items: ['Node.js', 'Bun', 'Express', 'Supabase', 'PostgreSQL'],
     level: 0.82,
-    color: '#b794f4',
+    accentVar: 'var(--cat-backend)',
+    softVar: 'var(--cat-backend-soft)',
+    borderVar: 'var(--cat-backend-border)',
   },
 ]
 
@@ -48,13 +56,13 @@ function SkillBar({ label, level, color, index }) {
           {Math.round(level * 100)}%
         </span>
       </div>
-      <div className="h-2.5 rounded-full bg-[var(--input-bg)] shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)]">
+      <div className="h-2.5 overflow-hidden rounded-full border border-[var(--panel-border)] bg-[var(--input-bg)]">
         <div
           className="h-full rounded-full transition-all duration-1000 ease-out"
           style={{
             width: inView ? `${level * 100}%` : '0%',
             backgroundColor: color,
-            opacity: 0.85,
+            opacity: 0.92,
             transitionDelay: `${index * 100}ms`,
           }}
         />
@@ -99,10 +107,13 @@ function SkillsSection() {
             >
               <div className="mb-3 flex items-center gap-3">
                 <span
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-[12px]"
-                  style={{ backgroundColor: `${category.color}18` }}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] border"
+                  style={{
+                    backgroundColor: category.softVar,
+                    borderColor: category.borderVar,
+                  }}
                 >
-                  <Icon className="h-5 w-5" style={{ color: category.color }} />
+                  <Icon className="h-5 w-5" style={{ color: category.accentVar }} />
                 </span>
                 <span className="text-[0.92rem] font-bold text-[var(--text-strong)]">
                   {category.label}
@@ -113,8 +124,11 @@ function SkillsSection() {
                 {category.items.map((item) => (
                   <span
                     key={item}
-                    className="inline-flex min-h-7 items-center rounded-full px-2.5 text-[0.75rem] font-semibold text-[var(--text-soft)]"
-                    style={{ backgroundColor: `${category.color}18` }}
+                    className="inline-flex min-h-7 items-center rounded-full border px-2.5 text-[0.75rem] font-semibold text-[var(--text-soft)]"
+                    style={{
+                      backgroundColor: category.softVar,
+                      borderColor: category.borderVar,
+                    }}
                   >
                     {item}
                   </span>
@@ -124,7 +138,7 @@ function SkillsSection() {
               <SkillBar
                 label="Proficiency"
                 level={category.level}
-                color={category.color}
+                color={category.accentVar}
                 index={catIndex}
               />
             </div>

@@ -228,7 +228,7 @@ function ContactSection({ sectionRef }) {
                   required
                   autoComplete="name"
                   maxLength={120}
-                  className="min-h-11 rounded-[15px] border border-[var(--panel-border)] bg-[var(--input-bg)] px-4 text-[var(--text-strong)] outline-hidden transition-shadow duration-200 focus:shadow-[0_0_0_3px_var(--input-focus-ring)]"
+                  className="min-h-11 rounded-[15px] border border-[var(--panel-border)] bg-[var(--input-bg)] px-4 text-[var(--text-strong)] outline-hidden transition-all duration-200 focus:border-[var(--accent-strong)] focus:shadow-[0_0_0_3px_var(--input-focus-ring)]"
                 />
               </label>
 
@@ -244,7 +244,7 @@ function ContactSection({ sectionRef }) {
                     autoComplete="email"
                     minLength={3}
                     maxLength={160}
-                    className="min-h-11 rounded-[15px] border border-[var(--panel-border)] bg-[var(--input-bg)] px-4 text-[var(--text-strong)] outline-hidden transition-shadow duration-200 focus:shadow-[0_0_0_3px_var(--input-focus-ring)]"
+                    className="min-h-11 rounded-[15px] border border-[var(--panel-border)] bg-[var(--input-bg)] px-4 text-[var(--text-strong)] outline-hidden transition-all duration-200 focus:border-[var(--accent-strong)] focus:shadow-[0_0_0_3px_var(--input-focus-ring)]"
                   />
                 </label>
 
@@ -257,7 +257,7 @@ function ContactSection({ sectionRef }) {
                     onChange={handleChange}
                     autoComplete="organization"
                     maxLength={160}
-                    className="min-h-11 rounded-[15px] border border-[var(--panel-border)] bg-[var(--input-bg)] px-4 text-[var(--text-strong)] outline-hidden transition-shadow duration-200 focus:shadow-[0_0_0_3px_var(--input-focus-ring)]"
+                    className="min-h-11 rounded-[15px] border border-[var(--panel-border)] bg-[var(--input-bg)] px-4 text-[var(--text-strong)] outline-hidden transition-all duration-200 focus:border-[var(--accent-strong)] focus:shadow-[0_0_0_3px_var(--input-focus-ring)]"
                   />
                 </label>
               </div>
@@ -272,7 +272,7 @@ function ContactSection({ sectionRef }) {
                   rows={5}
                   minLength={10}
                   maxLength={4000}
-                  className="rounded-[15px] border border-[var(--panel-border)] bg-[var(--input-bg)] px-4 py-3 text-[var(--text-strong)] outline-hidden transition-shadow duration-200 focus:shadow-[0_0_0_3px_var(--input-focus-ring)]"
+                  className="rounded-[15px] border border-[var(--panel-border)] bg-[var(--input-bg)] px-4 py-3 text-[var(--text-strong)] outline-hidden transition-all duration-200 focus:border-[var(--accent-strong)] focus:shadow-[0_0_0_3px_var(--input-focus-ring)]"
                 />
               </label>
 
@@ -292,7 +292,7 @@ function ContactSection({ sectionRef }) {
                 <button
                   type="submit"
                   disabled={isSubmitting || !turnstileToken || !isContactFormConfigured}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-linear-to-br from-[var(--button-primary-from)] to-[var(--button-primary-to)] px-5 font-semibold text-white shadow-[0_12px_24px_var(--button-primary-shadow)] transition-all duration-200 hover:-translate-y-px focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--modal-bg)] disabled:cursor-not-allowed disabled:opacity-70 max-sm:w-full"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-linear-to-br from-[var(--button-primary-from)] to-[var(--button-primary-to)] px-5 font-semibold text-[var(--button-primary-text)] shadow-[0_12px_24px_var(--button-primary-shadow)] transition-all duration-200 hover:-translate-y-px hover:from-[var(--button-primary-hover-from)] hover:to-[var(--button-primary-hover-to)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--modal-bg)] disabled:cursor-not-allowed disabled:opacity-60 max-sm:w-full"
                 >
                   <Send className="h-4 w-4" />
                   {isSubmitting ? 'Sending...' : 'Send Message'}
@@ -300,7 +300,7 @@ function ContactSection({ sectionRef }) {
               </div>
 
               {!isContactFormConfigured ? (
-                <p className="m-0 rounded-[14px] bg-[#fff2f2] px-4 py-3 text-[0.9rem] text-[#be4d4d]">
+                <p className="m-0 rounded-[14px] border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-3 text-[0.9rem] text-[var(--danger)]">
                   {!contactSiteKey
                     ? 'Add VITE_CLOUDFLARE_SITE_KEY to enable the protected contact form.'
                     : 'Add VITE_DISCORD_CONTACT_WEBHOOK_URL to enable submissions.'}
@@ -310,17 +310,17 @@ function ContactSection({ sectionRef }) {
               {submitState.message ? (
                 <p
                   aria-live="polite"
-                  className={`reveal m-0 rounded-[14px] px-4 py-3 text-[0.9rem] ${
+                  className={`reveal m-0 rounded-[14px] border px-4 py-3 text-[0.9rem] ${
                     submitState.type === 'success'
-                      ? 'bg-[#eefbf4] text-[#2f7d51]'
-                      : 'bg-[#fff2f2] text-[#be4d4d]'
+                      ? 'border-[var(--ok-border)] bg-[var(--ok-soft)] text-[var(--ok)]'
+                      : 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]'
                   }`}
                   data-revealed={true}
                   style={{ transitionDelay: '0ms' }}
                 >
                   {submitState.type === 'success' ? (
                     <span className="inline-flex items-center gap-2">
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#2f7d51]/12">
+                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--ok-border)]/40">
                         <Check className="h-3.5 w-3.5" />
                       </span>
                       {submitState.message}
@@ -346,7 +346,7 @@ function ContactSection({ sectionRef }) {
                   onClick={handleEmailCopy}
                   className={`inline-flex min-h-11 items-center justify-between rounded-[16px] px-4 py-3 no-underline transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--modal-subtle-bg)] max-sm:w-full ${
                     isPlaceholderEmail || !isClipboardSupported
-                      ? 'cursor-not-allowed bg-[#f4f6fb] text-[#95a3bc]'
+                      ? 'cursor-not-allowed border border-[var(--panel-border)] bg-[var(--disabled-bg)] text-[var(--disabled-text)]'
                       : 'bg-[var(--input-bg)] text-[var(--text-soft)] shadow-[inset_0_0_0_1px_var(--panel-border)] hover:bg-[var(--theme-toggle-hover-bg)]'
                   }`}
                   disabled={isPlaceholderEmail || !isClipboardSupported}
@@ -370,11 +370,11 @@ function ContactSection({ sectionRef }) {
                   <span
                     className={`inline-flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full ${
                       isPlaceholderEmail || !isClipboardSupported
-                        ? 'bg-[#eef2f8] text-[#95a3bc]'
+                        ? 'bg-[var(--disabled-bg)] text-[var(--disabled-text)]'
                         : emailCopyState === 'Copied'
-                          ? 'bg-[#eefbf4] text-[#2f7d51]'
+                          ? 'bg-[var(--ok-soft)] text-[var(--ok)]'
                           : emailCopyState === 'Copy failed'
-                            ? 'bg-[#fff2f2] text-[#be4d4d]'
+                            ? 'bg-[var(--danger-soft)] text-[var(--danger)]'
                             : 'bg-[var(--button-subtle-bg)] text-[var(--button-subtle-text)]'
                     }`}
                     aria-hidden="true"
@@ -441,7 +441,7 @@ function ContactSection({ sectionRef }) {
                     <span className="text-[0.5rem] font-extrabold">Upwork</span>
                   </a>
                   <span className="inline-flex items-center gap-1.5 text-[0.78rem] text-[var(--text-faint)]">
-                    <span className="inline-block h-2 w-2 rounded-full bg-green-400 animate-pulse" />
+                    <span className="inline-block h-2 w-2 rounded-full bg-[var(--ok)] animate-pulse" />
                     Available for new projects
                   </span>
                 </div>

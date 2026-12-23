@@ -25,35 +25,41 @@ import { useInView } from "../../../hooks/useInView";
 const projectTypeMeta = {
   Mobile: {
     icon: Smartphone,
-    iconClass: "text-[#86b9ff]",
+    iconClass: "text-[var(--cat-mobile)]",
     profileLabel: "Mobile-first build",
     glowVar: "var(--project-glow-mobile)",
     badgeVar: "var(--project-badge-mobile)",
   },
   Web: {
     icon: Globe,
-    iconClass: "text-[#9fb4ff]",
+    iconClass: "text-[var(--cat-web)]",
     profileLabel: "Web platform",
     glowVar: "var(--project-glow-web)",
     badgeVar: "var(--project-badge-web)",
   },
   Automation: {
     icon: Cable,
-    iconClass: "text-[#8fd9bb]",
+    iconClass: "text-[var(--cat-automation)]",
     profileLabel: "Integration system",
     glowVar: "var(--project-glow-automation)",
     badgeVar: "var(--project-badge-automation)",
   },
   Backend: {
     icon: Server,
-    iconClass: "text-[#b794f4]",
+    iconClass: "text-[var(--cat-backend)]",
     profileLabel: "Backend system",
-    glowVar: "var(--project-glow-web)",
-    badgeVar: "var(--project-badge-web)",
+    glowVar: "var(--project-glow-backend)",
+    badgeVar: "var(--project-badge-backend)",
   },
 };
 
 const featuredFocusPoints = {
+  "sulit-o-budol": [
+    "206k+ PH spots",
+    "Rust Axum API",
+    "Barkada Swipe",
+    "Owner Studio",
+  ],
   "crewza": [
     "Expo mobile",
     "Subscriptions",
@@ -156,7 +162,7 @@ function sampleAmbientColors(image) {
     }
   }
 
-  const fallback = { r: 115, g: 150, b: 230 };
+  const fallback = { r: 161, g: 161, b: 170 };
   const normalize = (bucket, tint) => {
     if (!bucket.count) {
       return tint;
@@ -214,20 +220,20 @@ const automationWorkflowBranches = [
 ];
 
 const workflowStepMeta = {
-  "Google Forms": { badge: "rgba(111, 207, 151, 0.18)" },
-  "Filter by Zapier": { badge: "rgba(255, 173, 91, 0.16)" },
-  "Formatter by Zapier": { badge: "rgba(255, 123, 123, 0.15)" },
-  "Code by Zapier": { badge: "rgba(111, 168, 255, 0.16)" },
-  Airtable: { badge: "rgba(255, 214, 102, 0.14)" },
-  Paths: { badge: "rgba(170, 150, 255, 0.16)" },
-  Slack: { badge: "rgba(139, 92, 246, 0.16)" },
-  Gmail: { badge: "rgba(239, 68, 68, 0.14)" },
+  "Google Forms": { badge: "var(--ok-soft)" },
+  "Filter by Zapier": { badge: "var(--warn-soft)" },
+  "Formatter by Zapier": { badge: "var(--danger-soft)" },
+  "Code by Zapier": { badge: "var(--accent-soft)" },
+  Airtable: { badge: "var(--warn-soft)" },
+  Paths: { badge: "var(--button-subtle-bg)" },
+  Slack: { badge: "var(--chip-bg)" },
+  Gmail: { badge: "var(--danger-soft)" },
 }
 
 function getWorkflowStepMeta(app) {
   return (
     workflowStepMeta[app] ?? {
-      badge: "rgba(111, 168, 255, 0.14)",
+      badge: "var(--accent-soft)",
     }
   );
 }
@@ -238,7 +244,7 @@ function WorkflowNode({ step, compact = false }) {
   return (
     <div className="flex flex-col items-center">
       <div
-        className={`rounded-[10px] border border-[var(--project-panel-border)] bg-[var(--input-bg)] px-2 py-1.5 text-left shadow-[0_10px_24px_rgba(5,10,20,0.08),inset_0_1px_0_var(--project-panel-inset)] ${
+        className={`rounded-[10px] border border-[var(--project-panel-border)] bg-[var(--input-bg)] px-2 py-1.5 text-left shadow-[0_10px_24px_var(--soft-shadow),inset_0_1px_0_var(--project-panel-inset)] ${
           compact ? "w-[10.5rem]" : "min-w-[8.5rem]"
         }`}
       >
@@ -276,7 +282,7 @@ function AutomationWorkflowPreview() {
                 <WorkflowNode step={step} />
                 {index < automationWorkflowMain.length - 1 ? (
                   <div className="my-1.5 flex h-4 items-center">
-                    <span className="h-full w-px bg-[#7a6cff]/55" />
+                    <span className="h-full w-px bg-[var(--workflow-line)]/55" />
                   </div>
                 ) : null}
               </div>
@@ -284,12 +290,12 @@ function AutomationWorkflowPreview() {
           </div>
 
           <div className="mt-3 flex items-center justify-center">
-            <div className="h-4 w-px bg-[#7a6cff]/55" />
+            <div className="h-4 w-px bg-[var(--workflow-line)]/55" />
           </div>
 
           <div className="mx-auto w-[22.5rem]">
             <div className="flex items-center justify-center">
-              <div className="relative h-px w-full bg-[#7a6cff]/55">
+              <div className="relative h-px w-full bg-[var(--workflow-line)]/55">
               </div>
             </div>
 
@@ -297,7 +303,7 @@ function AutomationWorkflowPreview() {
               {automationWorkflowBranches.map((branch) => (
                 <div key={branch.title} className="flex w-[10.5rem] shrink-0 flex-col items-center">
                   <div className="mb-1.5 flex w-full justify-center">
-                    <span className="inline-flex rounded-full border border-[#b6a8ff]/50 bg-[#7a6cff]/10 px-2.5 py-1 text-[0.66rem] font-extrabold uppercase tracking-[0.08em] text-[#b7b0ff]">
+                    <span className="inline-flex rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 text-[0.66rem] font-extrabold uppercase tracking-[0.08em] text-[var(--accent-text)]">
                       {branch.title}
                     </span>
                   </div>
@@ -306,7 +312,7 @@ function AutomationWorkflowPreview() {
                       <div key={`${branch.title}-${step.app}-${step.title}`} className="w-full">
                         {index > 0 ? (
                           <div className="mb-1.5 flex h-3 items-center justify-center">
-                            <span className="h-full w-px bg-[#7a6cff]/55" />
+                            <span className="h-full w-px bg-[var(--workflow-line)]/55" />
                           </div>
                         ) : null}
                         <WorkflowNode step={step} compact />
@@ -506,7 +512,7 @@ function SnapshotGalleryModal({ onClose, project }) {
               <div
                 className="absolute inset-x-[18%] bottom-[6%] h-[34%] rounded-full"
                 style={{
-                  backgroundImage: `radial-gradient(circle, ${rgbaFromColor(galleryAmbient?.center ?? { r: 115, g: 150, b: 230 }, 0.34)} 0%, ${rgbaFromColor(galleryAmbient?.center ?? { r: 115, g: 150, b: 230 }, 0.12)} 44%, transparent 78%)`,
+                  backgroundImage: `radial-gradient(circle, ${rgbaFromColor(galleryAmbient?.center ?? { r: 161, g: 161, b: 170 }, 0.34)} 0%, ${rgbaFromColor(galleryAmbient?.center ?? { r: 161, g: 161, b: 170 }, 0.12)} 44%, transparent 78%)`,
                 }}
               />
             </div>
@@ -683,7 +689,7 @@ function FeaturedProjectCard({
 
             <div className="mt-4 flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
                 <div
-                  className={`inline-flex h-13 w-13 shrink-0 items-center justify-center rounded-[18px] bg-[var(--button-subtle-bg)] shadow-[0_12px_24px_var(--soft-shadow)] ${featuredMeta?.iconClass ?? ""}`}
+                  className={`inline-flex h-13 w-13 shrink-0 items-center justify-center rounded-[18px] border border-[var(--panel-border)] bg-[var(--button-subtle-bg)] shadow-[0_12px_24px_var(--soft-shadow)] ${featuredMeta?.iconClass ?? ""}`}
                   style={{ backgroundImage: featuredMeta?.badgeVar }}
                 >
                 {featuredMeta?.icon ? (
@@ -695,32 +701,37 @@ function FeaturedProjectCard({
                 <p className="m-0 text-[0.8rem] font-extrabold uppercase tracking-[0.08em] text-[var(--accent-text)]">
                   {featuredMeta?.profileLabel}
                 </p>
-                <div className="mt-2 mb-3 flex items-center gap-3">
+                <div className="mt-2 mb-3 flex flex-wrap items-center gap-2.5">
                   <h3 className="m-0 text-[1.4rem] leading-[1.08] font-bold text-[var(--text-strong)] sm:text-[1.55rem] md:text-[1.65rem]">
                     {featuredProject.title}
                   </h3>
-                  {featuredProject.playStoreUrl ? (
-                    <a
-                      href={featuredProject.playStoreUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--button-subtle-bg)] text-[var(--button-subtle-text)] shadow-[inset_0_1px_0_var(--project-panel-inset)] transition-colors hover:bg-[var(--theme-toggle-hover-bg)]"
-                      aria-label={`${featuredProject.title} on Google Play`}
-                    >
-                      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" />
-                      </svg>
-                    </a>
-                  ) : featuredProject.externalUrl ? (
-                    <a
-                      href={featuredProject.externalUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--button-subtle-bg)] text-[var(--button-subtle-text)] shadow-[inset_0_1px_0_var(--project-panel-inset)] transition-colors hover:bg-[var(--theme-toggle-hover-bg)]"
-                      aria-label={`Open ${featuredProject.title} external link`}
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
+                  {featuredProject.playStoreUrl || featuredProject.externalUrl ? (
+                    <div className="flex items-center gap-2">
+                      {featuredProject.playStoreUrl ? (
+                        <a
+                          href={featuredProject.playStoreUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--button-subtle-bg)] text-[var(--button-subtle-text)] shadow-[inset_0_1px_0_var(--project-panel-inset)] transition-colors hover:bg-[var(--theme-toggle-hover-bg)]"
+                          aria-label={`${featuredProject.title} on Google Play`}
+                        >
+                          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" />
+                          </svg>
+                        </a>
+                      ) : null}
+                      {featuredProject.externalUrl ? (
+                        <a
+                          href={featuredProject.externalUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--button-subtle-bg)] text-[var(--button-subtle-text)] shadow-[inset_0_1px_0_var(--project-panel-inset)] transition-colors hover:bg-[var(--theme-toggle-hover-bg)]"
+                          aria-label={`Open ${featuredProject.title} website`}
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      ) : null}
+                    </div>
                   ) : null}
                 </div>
                 <p className="m-0 max-w-[42rem] text-[1rem] leading-8 text-[var(--text-muted)]">
@@ -826,26 +837,26 @@ function FeaturedProjectCard({
                         type="button"
                         onClick={() => setIsGalleryOpen(true)}
                         className="group block w-full overflow-hidden rounded-[14px] bg-[var(--input-bg)] shadow-[inset_0_1px_0_var(--project-panel-inset)]"
-                        aria-label="Open Quantum Nexus screenshot gallery"
+                        aria-label={`Open ${featuredProject.title} screenshot gallery`}
                       >
                         <div className="relative aspect-[16/9] overflow-hidden">
                           <img
                             src={featuredSnapshots[0]}
-                            alt="Quantum Nexus screen preview"
+                            alt={`${featuredProject.title} screen preview`}
                             className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                             draggable="false"
                           />
-                          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[rgba(9,14,24,0.72)] via-[rgba(9,14,24,0.16)] to-transparent" />
+                          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[rgba(9,9,11,0.78)] via-[rgba(9,9,11,0.18)] to-transparent" />
                           <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3">
-                            <div>
+                            <div className="text-left">
                               <p className="m-0 text-[0.78rem] font-extrabold uppercase tracking-[0.08em] text-white/80">
-                                Quantum Nexus
+                                {featuredProject.title}
                               </p>
                               <p className="mt-1 mb-0 text-[0.84rem] font-semibold text-white">
-                                6 gameplay and UI screens
+                                {featuredProject.snapshotCaption ?? `${featuredSnapshots.length} app screens`}
                               </p>
                             </div>
-                            <span className="inline-flex min-h-9 items-center justify-center rounded-full bg-[rgba(255,255,255,0.16)] px-3 text-[0.78rem] font-semibold text-white backdrop-blur-[6px]">
+                            <span className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-full bg-[rgba(255,255,255,0.16)] px-3 text-[0.78rem] font-semibold text-white backdrop-blur-[6px]">
                               Open Gallery
                             </span>
                           </div>
@@ -855,7 +866,7 @@ function FeaturedProjectCard({
                   ) : null}
 
                   <p className="m-0 text-[0.95rem] leading-7 text-[var(--text-muted)]">
-                    Gameplay, UI flow, and in-app screens from Quantum Nexus.
+                    {featuredProject.snapshotDescription ?? `UI flow and in-app screens from ${featuredProject.title}.`}
                   </p>
                 </div>
               </div>
@@ -896,7 +907,7 @@ function FeaturedProjectCard({
             type="button"
             onClick={() => setIsGalleryOpen(false)}
             className="absolute inset-0"
-            aria-label="Close Quantum Nexus screenshot gallery"
+            aria-label={`Close ${featuredProject.title} screenshot gallery`}
           />
 
           <div className="relative z-[1] inline-flex max-w-full flex-col p-4 max-sm:p-3">
@@ -904,14 +915,14 @@ function FeaturedProjectCard({
               type="button"
               onClick={() => setIsGalleryOpen(false)}
               className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--gallery-control-bg)] text-[var(--gallery-control-text)] shadow-[0_10px_24px_var(--soft-shadow)] backdrop-blur-[6px]"
-              aria-label="Close Quantum Nexus screenshot gallery"
+              aria-label={`Close ${featuredProject.title} screenshot gallery`}
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="mb-3 pr-12">
               <p className="m-0 text-[0.8rem] font-extrabold uppercase tracking-[0.08em] text-[var(--gallery-title-text)]">
-                Quantum Nexus
+                {featuredProject.title}
               </p>
               <p className="mt-1 mb-0 text-[0.95rem] text-[var(--gallery-meta-text)]">
                 Screenshot {activeSnapshot + 1} of {featuredSnapshots.length}
@@ -929,7 +940,7 @@ function FeaturedProjectCard({
                     type="button"
                     onClick={showPreviousSnapshot}
                     className="absolute top-1/2 left-0 z-[2] inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--gallery-control-bg)] text-[var(--gallery-control-text)] shadow-[0_10px_24px_var(--soft-shadow)] backdrop-blur-[6px]"
-                    aria-label="Show previous Quantum Nexus screenshot"
+                    aria-label={`Show previous ${featuredProject.title} screenshot`}
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -951,7 +962,7 @@ function FeaturedProjectCard({
                   <div
                     className="absolute inset-x-[18%] bottom-[6%] h-[34%] rounded-full"
                     style={{
-                      backgroundImage: `radial-gradient(circle, ${rgbaFromColor(galleryAmbient?.center ?? { r: 115, g: 150, b: 230 }, 0.34)} 0%, ${rgbaFromColor(galleryAmbient?.center ?? { r: 115, g: 150, b: 230 }, 0.12)} 44%, transparent 78%)`,
+                      backgroundImage: `radial-gradient(circle, ${rgbaFromColor(galleryAmbient?.center ?? { r: 161, g: 161, b: 170 }, 0.34)} 0%, ${rgbaFromColor(galleryAmbient?.center ?? { r: 161, g: 161, b: 170 }, 0.12)} 44%, transparent 78%)`,
                     }}
                   />
                 </div>
@@ -959,7 +970,7 @@ function FeaturedProjectCard({
                 <div className="mx-auto flex max-h-[74vh] max-w-[min(100vw-8rem,70rem)] items-center justify-center overflow-hidden rounded-[22px] p-2 max-sm:max-h-[70vh] max-sm:max-w-[calc(100vw-5rem)]">
                   <img
                     src={featuredSnapshots[activeSnapshot]}
-                    alt={`Quantum Nexus screenshot ${activeSnapshot + 1}`}
+                    alt={`${featuredProject.title} screenshot ${activeSnapshot + 1}`}
                     className="block max-h-[calc(74vh-1rem)] max-w-full object-contain max-sm:max-h-[calc(70vh-1rem)]"
                     draggable="false"
                   />
@@ -970,7 +981,7 @@ function FeaturedProjectCard({
                     type="button"
                     onClick={showNextSnapshot}
                     className="absolute top-1/2 right-0 z-[2] inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--gallery-control-bg)] text-[var(--gallery-control-text)] shadow-[0_10px_24px_var(--soft-shadow)] backdrop-blur-[6px]"
-                    aria-label="Show next Quantum Nexus screenshot"
+                    aria-label={`Show next ${featuredProject.title} screenshot`}
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -990,7 +1001,7 @@ function FeaturedProjectCard({
                         ? "w-6 bg-[var(--accent-strong)]"
                         : "w-2.5 bg-[var(--indicator-muted)]"
                     }`}
-                    aria-label={`Show Quantum Nexus screenshot ${index + 1}`}
+                    aria-label={`Show ${featuredProject.title} screenshot ${index + 1}`}
                   />
                 ))}
               </div>
@@ -1002,7 +1013,7 @@ function FeaturedProjectCard({
   );
 }
 
-function GridProjectCard({ project, index }) {
+function GridProjectCard({ project, index, onOpenSnapshotGallery, onOpenWorkflowPreview }) {
   const [cardRef, cardInView] = useInView({ threshold: 0.05 });
   const meta = getProjectMeta(project.type);
   const Icon = meta.icon;
@@ -1017,7 +1028,7 @@ function GridProjectCard({ project, index }) {
     >
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className={`inline-flex h-9 w-9 items-center justify-center rounded-[14px] ${meta.iconClass}`}
+          className={`inline-flex h-9 w-9 items-center justify-center rounded-[14px] border border-[var(--panel-border)] ${meta.iconClass}`}
           style={{ backgroundImage: meta.badgeVar }}
         >
           <Icon className="h-4.5 w-4.5" />
@@ -1089,16 +1100,32 @@ function GridProjectCard({ project, index }) {
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--project-panel-border)] pt-4">
-        <span className="inline-flex items-center gap-2 text-[0.84rem] font-semibold text-[var(--text-soft)]">
-          <Blocks className="h-4 w-4 text-[var(--button-subtle-text)]" />
-          {hasSnapshotGallery
-            ? "Image preview"
-            : project.sidePanel === "workflow"
-            ? "Workflow preview"
-            : project.engagement === "Personal"
+        {hasSnapshotGallery ? (
+          <button
+            type="button"
+            onClick={() => onOpenSnapshotGallery(project)}
+            className="inline-flex cursor-pointer items-center gap-2 text-[0.84rem] font-semibold text-[var(--accent-text)] transition-opacity hover:opacity-80 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)]"
+          >
+            <Blocks className="h-4 w-4 text-[var(--accent-text)]" />
+            View image preview
+          </button>
+        ) : project.sidePanel === "workflow" ? (
+          <button
+            type="button"
+            onClick={onOpenWorkflowPreview}
+            className="inline-flex cursor-pointer items-center gap-2 text-[0.84rem] font-semibold text-[var(--accent-text)] transition-opacity hover:opacity-80 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)]"
+          >
+            <Blocks className="h-4 w-4 text-[var(--accent-text)]" />
+            View workflow preview
+          </button>
+        ) : (
+          <span className="inline-flex items-center gap-2 text-[0.84rem] font-semibold text-[var(--text-soft)]">
+            <Blocks className="h-4 w-4 text-[var(--button-subtle-text)]" />
+            {project.engagement === "Personal"
               ? "Independent build"
               : project.clientNote}
-        </span>
+          </span>
+        )}
       </div>
     </article>
   );
@@ -1218,8 +1245,8 @@ function ProjectsSection() {
               aria-pressed={isActive}
               className={`inline-flex min-h-10 items-center justify-center rounded-full px-4 text-[0.85rem] font-semibold transition-all duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-bg)] ${
                 isActive
-                  ? "bg-[var(--button-primary-from)] text-white shadow-[0_10px_20px_var(--button-primary-shadow)]"
-                  : "bg-[var(--button-subtle-bg)] text-[var(--button-subtle-text)] hover:bg-[var(--theme-toggle-hover-bg)]"
+                  ? "bg-linear-to-br from-[var(--button-primary-from)] to-[var(--button-primary-to)] text-[var(--button-primary-text)] shadow-[0_8px_20px_var(--button-primary-shadow)]"
+                  : "border border-[var(--panel-border)] bg-[var(--project-panel-bg)] text-[var(--text-muted)] hover:bg-[var(--theme-toggle-hover-bg)] hover:text-[var(--text-strong)]"
               }`}
             >
               {filter}
@@ -1240,7 +1267,13 @@ function ProjectsSection() {
 
       <div className="columns-1 gap-4 md:columns-2 xl:columns-3">
         {gridProjects.map((project, index) => (
-          <GridProjectCard key={project.id} project={project} index={index} />
+          <GridProjectCard
+            key={project.id}
+            project={project}
+            index={index}
+            onOpenSnapshotGallery={setActiveSnapshotProject}
+            onOpenWorkflowPreview={() => setIsWorkflowModalOpen(true)}
+          />
         ))}
       </div>
 

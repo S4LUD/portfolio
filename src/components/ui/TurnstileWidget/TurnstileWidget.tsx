@@ -95,7 +95,7 @@ function TurnstileWidget({ siteKey, onTokenChange, onExpired, onError }) {
 
   if (!siteKey) {
     return (
-      <div className="rounded-[16px] bg-[#fff2f2] px-4 py-3 text-[0.9rem] text-[#be4d4d]">
+      <div className="rounded-[16px] border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-3 text-[0.9rem] text-[var(--danger)]">
         Add `VITE_CLOUDFLARE_SITE_KEY` to enable bot protection.
       </div>
     )

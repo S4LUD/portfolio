@@ -38,10 +38,10 @@ function TimelineEntry({ item, index }: { item: (typeof timelineItems)[0]; index
       {/* Timeline line column */}
       <div className="flex flex-col items-center">
         <span
-          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-700 ${
+          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-700 ${
             inView
-              ? 'bg-[var(--button-subtle-bg)] text-[var(--button-subtle-text)] shadow-[0_0_0_4px_var(--accent-strong)]'
-              : 'bg-[var(--input-bg)] text-[var(--text-faint)]'
+              ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)] shadow-[0_0_0_4px_var(--input-focus-ring)]'
+              : 'border-[var(--panel-border)] bg-[var(--input-bg)] text-[var(--text-faint)]'
           }`}
           data-revealed={inView}
           style={{ transitionDelay: `${index * 100 + 50}ms` }}

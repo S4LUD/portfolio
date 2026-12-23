@@ -44,7 +44,7 @@ function FloatingContactBar({ onOpenContact, onHeightChange }) {
       <button
         type="button"
         onClick={onOpenContact}
-        className="inline-flex min-h-[2.9rem] items-center justify-center rounded-full bg-linear-to-br from-[var(--button-primary-from)] to-[var(--button-primary-to)] px-4 text-center text-white no-underline shadow-[0_10px_20px_var(--button-primary-shadow)] transition-transform duration-200 hover:-translate-y-px focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-bg)] sm:px-5 md:ml-auto"
+        className="inline-flex min-h-[2.9rem] items-center justify-center rounded-full bg-linear-to-br from-[var(--button-primary-from)] to-[var(--button-primary-to)] px-4 text-center font-semibold text-[var(--button-primary-text)] no-underline shadow-[0_10px_20px_var(--button-primary-shadow)] transition-all duration-200 hover:-translate-y-px hover:from-[var(--button-primary-hover-from)] hover:to-[var(--button-primary-hover-to)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-bg)] sm:px-5 md:ml-auto"
         aria-label="Scroll to the Get In Touch section"
       >
         Get In Touch

@@ -5,11 +5,18 @@ import quantumNexusDemo4 from '../assets/quantum-nexus/demo_image_4.jpg'
 import quantumNexusDemo5 from '../assets/quantum-nexus/demo_image_5.jpg'
 import quantumNexusDemo6 from '../assets/quantum-nexus/demo_image_6.jpg'
 import macroHokDemo1 from '../assets/macrohok/demo_image_1.png'
+import sulitBanner from '../assets/sulit-o-budol/banner.jpg'
+import sulitDiscover from '../assets/sulit-o-budol/screen_1_discover.jpg'
+import sulitVerdict from '../assets/sulit-o-budol/screen_2_verdict.jpg'
+import sulitMap from '../assets/sulit-o-budol/screen_3_map.jpg'
+import sulitBarkada from '../assets/sulit-o-budol/screen_4_barkada.jpg'
+import sulitNavigation from '../assets/sulit-o-budol/screen_5_navigation.jpg'
+import sulitOwnerStudio from '../assets/sulit-o-budol/screen_6_owner_studio.jpg'
 import crewzaLogo from '../assets/crewza-logo.png'
 
 export const heroStats = [
-  '7+ projects delivered across mobile, web, and automation.',
-  'Construction marketplace, healthcare platforms, payment integrations, and game systems.',
+  '8+ projects delivered across mobile, web, and automation.',
+  'Philippine food-trip discovery, healthcare platforms, payment integrations, and game systems.',
   'From React Native to Zapier — built to ship, every time.',
 ]
 
@@ -23,6 +30,51 @@ export const contactDetails = {
 export const projectFilters = ['All', 'Automation', 'Web', 'Mobile', 'Backend']
 
 export const projects = [
+  {
+    id: 'sulit-o-budol',
+    featured: true,
+    type: 'Mobile',
+    types: ['Mobile', 'Backend'],
+    engagement: 'Production',
+    title: 'Sulit o Budol',
+    sidePanel: 'snapshot',
+    snapshotCaption: '7 screens across map, verdicts & studio',
+    snapshotDescription:
+      'Nationwide PH map, weekend food crawls, 3-tap verdicts, Barkada Swipe, built-in turn-by-turn navigation, and Owner Studio.',
+    summary:
+      'A production Philippine discovery app for honest food, cafe, resort, and hangout verdicts, pairing an Expo React Native mobile client with a self-hosted 100% Rust (Axum) backend covering 206,000+ spots nationwide.',
+    challenge:
+      'Diners across the Philippines needed an independent map free from paid hype, combining fast nationwide spot search, on-site verified verdicts, live group voting, and real-time business updates on lean self-hosted infrastructure.',
+    solution:
+      'Built an Expo React Native app with MapLibre Native clustering, 3-tap verdicts, WebSocket-synced Barkada Swipe rooms, built-in turn-by-turn navigation, and Owner Studio, backed by a Rust Axum + SQLite API with an in-memory spatial index, RevenueCat subscriptions, and Cloudflare Tunnel delivery.',
+    outcome:
+      'Released to production with 206,000+ indexed spots across Luzon, Visayas, and Mindanao, live verified owner wait-time pings, server-rendered shareable verdict cards, and low-latency nationwide exploration.',
+    snapshotImages: [
+      sulitBanner,
+      sulitDiscover,
+      sulitVerdict,
+      sulitMap,
+      sulitBarkada,
+      sulitNavigation,
+      sulitOwnerStudio,
+    ],
+    stack: [
+      'React Native',
+      'Expo',
+      'Expo Router',
+      'MapLibre',
+      'Rust',
+      'Axum',
+      'SQLite',
+      'WebSockets',
+      'RevenueCat',
+      'TypeScript',
+    ],
+    githubUrl: undefined,
+    demoUrl: undefined,
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.sulitobudol.app',
+    externalUrl: 'https://sulitobudol.cloud',
+  },
   {
     id: 'crewza',
     featured: true,
@@ -71,6 +123,8 @@ export const projects = [
     engagement: 'Personal',
     title: 'Quantum Nexus',
     sidePanel: 'snapshot',
+    snapshotCaption: '6 gameplay and UI screens',
+    snapshotDescription: 'Gameplay, UI flow, and in-app screens from Quantum Nexus.',
     summary:
       'A mobile-first strategy game built with React Native and Expo, centered on custom gameplay systems, AI turns, and multiplayer-ready architecture.',
     challenge:

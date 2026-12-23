@@ -142,7 +142,7 @@ function WorkflowShowcase({
           : workflow?.nodes.map((node) => (
               <div
                 key={`${node.label}-${node.x}-${node.y}`}
-                className={`absolute z-[2] inline-flex min-h-[3.8rem] min-w-[7.3rem] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-[0.15rem] rounded-[18px] px-4 py-[0.9rem] text-center text-[0.92rem] leading-[1.05] font-extrabold text-white shadow-[0_16px_28px_rgba(105,126,168,0.2)] max-sm:min-h-12 max-sm:min-w-[5.5rem] max-sm:rounded-2xl max-sm:px-2 max-sm:py-[0.65rem] max-sm:text-[0.68rem] ${toneClasses[node.tone]}`}
+                className={`absolute z-[2] inline-flex min-h-[3.8rem] min-w-[7.3rem] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-[0.15rem] rounded-[18px] px-4 py-[0.9rem] text-center text-[0.92rem] leading-[1.05] font-extrabold text-white shadow-[0_16px_28px_var(--panel-shadow)] max-sm:min-h-12 max-sm:min-w-[5.5rem] max-sm:rounded-2xl max-sm:px-2 max-sm:py-[0.65rem] max-sm:text-[0.68rem] ${toneClasses[node.tone]}`}
                 style={{ left: node.x, top: node.y }}
               >
                 {node.label.split('\n').map((line) => (

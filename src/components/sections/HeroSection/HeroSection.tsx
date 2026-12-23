@@ -96,7 +96,7 @@ function HeroSection({ themePreference, onThemeChange }) {
             {heroStats.map((stat, index) => (
               <li
                 key={stat}
-                className="reveal relative pl-4 text-[0.95rem] leading-6 text-[var(--text-soft)] before:absolute before:top-[0.55rem] before:left-0 before:h-[0.4rem] before:w-[0.4rem] before:rounded-full before:bg-linear-to-br before:from-[#79d9b5] before:to-[#5d87ff] before:content-['']"
+                className="reveal relative pl-4 text-[0.95rem] leading-6 text-[var(--text-soft)] before:absolute before:top-[0.55rem] before:left-0 before:h-[0.4rem] before:w-[0.4rem] before:rounded-full before:bg-linear-to-br before:from-[var(--hero-bullet-from)] before:to-[var(--hero-bullet-to)] before:content-['']"
                 data-revealed={contentInView}
                 style={{ transitionDelay: `${300 + index * 120}ms` }}
               >

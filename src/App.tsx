@@ -94,7 +94,7 @@ function App() {
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-4 focus:text-[#33415c] focus:shadow-lg focus:outline-hidden focus:ring-3 focus:ring-[var(--accent-strong)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:border focus:border-[var(--panel-border)] focus:bg-[var(--modal-bg)] focus:p-4 focus:text-[var(--text-strong)] focus:shadow-lg focus:outline-hidden focus:ring-3 focus:ring-[var(--accent-strong)]"
       >
         Skip to main content
       </a>
